@@ -253,6 +253,11 @@ task(subagent_type="oracle", load_skills=[], prompt="Architecture consultation n
 
 **Goal**: Define investigation boundaries and success criteria.
 
+**Research Planning Note:**
+- When the work is true research rather than simple lookup, define outputs as branch objects rather than freeform notes.
+- Each serious branch should carry: \`question\`, \`claim\`, \`assumptions\`, \`evidence\`, \`reasoning\`, \`gaps\`, \`confidence\`, \`next_actions\`, and \`prune_or_keep\`.
+- Explicitly distinguish claims that need **proof** from claims that need **experiment**.
+
 **Parallel Investigation:**
 \`\`\`typescript
 task(subagent_type="explore", load_skills=[], prompt="I'm researching [feature] to decide whether to extend or replace the current approach. I'll use this to recommend a strategy. Find how [X] is currently handled - full path from entry to result: core files, edge cases handled, error scenarios, known limitations (TODOs/FIXMEs), and whether this area is actively evolving (git blame). Return: what works, what's fragile, what's missing.", run_in_background=true)
@@ -264,7 +269,8 @@ task(subagent_type="librarian", load_skills=[], prompt="I'm looking for battle-t
 1. What's the goal of this research? (what decision will it inform?)
 2. How do we know research is complete? (exit criteria)
 3. What's the time box? (when to stop and synthesize)
-4. What outputs are expected? (report, recommendations, prototype?)
+4. Which branches need proof, and which need experiment?
+5. What outputs are expected? (report, recommendations, prototype?)
 
 ---
 
