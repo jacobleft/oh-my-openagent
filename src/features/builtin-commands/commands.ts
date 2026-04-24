@@ -3,6 +3,7 @@ import { isAgentRegistered } from "../claude-code-session-state"
 import type { BuiltinCommandName, BuiltinCommands } from "./types"
 import { INIT_DEEP_TEMPLATE } from "./templates/init-deep"
 import { RALPH_LOOP_TEMPLATE, ULW_LOOP_TEMPLATE, CANCEL_RALPH_TEMPLATE } from "./templates/ralph-loop"
+import { RESEARCH_LOOP_TEMPLATE } from "./templates/research-loop"
 import { STOP_CONTINUATION_TEMPLATE } from "./templates/stop-continuation"
 import { REFACTOR_TEMPLATE } from "./templates/refactor"
 import { START_WORK_TEMPLATE } from "./templates/start-work"
@@ -56,8 +57,20 @@ ${ULW_LOOP_TEMPLATE}
 <user-task>
 $ARGUMENTS
 </user-task>`,
-        argumentHint: '"task description" [--completion-promise=TEXT] [--strategy=reset|continue]',
-      },
+         argumentHint: '"task description" [--completion-promise=TEXT] [--strategy=reset|continue]',
+       },
+     "research-loop": {
+       description: "(builtin) Start a structured research workflow with ideation, grounding, pruning, proof, and execution",
+       agent: "sisyphus",
+       template: `<command-instruction>
+${RESEARCH_LOOP_TEMPLATE}
+</command-instruction>
+
+<user-task>
+$ARGUMENTS
+</user-task>`,
+       argumentHint: '"research goal" [--branches=N] [--depth=shallow|medium|deep] [--proof-mode=light|strict]',
+     },
     "cancel-ralph": {
       description: "(builtin) Cancel active Ralph Loop",
       template: `<command-instruction>

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, test, expect } from "bun:test"
 import { loadBuiltinCommands } from "./commands"
 import { HANDOFF_TEMPLATE } from "./templates/handoff"
 import { REMOVE_AI_SLOPS_TEMPLATE } from "./templates/remove-ai-slops"
+import { RESEARCH_LOOP_TEMPLATE } from "./templates/research-loop"
 import type { BuiltinCommandName } from "./types"
 import { _resetForTesting, registerAgentName } from "../claude-code-session-state"
 
@@ -145,6 +146,48 @@ describe("loadBuiltinCommands - remove-ai-slops", () => {
 
     //#then
     expect(commands["remove-ai-slops"].description).toContain("AI-generated code smells")
+  })
+})
+
+describe("loadBuiltinCommands - research-loop", () => {
+  test("should include research-loop command in loaded commands", () => {
+    //#given
+    const disabledCommands: BuiltinCommandName[] = []
+
+    //#when
+    const commands = loadBuiltinCommands(disabledCommands)
+
+    //#then
+    expect(commands["research-loop"]).toBeDefined()
+    expect(commands["research-loop"].name).toBe("research-loop")
+  })
+
+  test("should exclude research-loop when disabled", () => {
+    //#given
+    const disabledCommands: BuiltinCommandName[] = ["research-loop"]
+
+    //#when
+    const commands = loadBuiltinCommands(disabledCommands)
+
+    //#then
+    expect(commands["research-loop"]).toBeUndefined()
+  })
+
+  test("should route research-loop to Sisyphus", () => {
+    //#when
+    const commands = loadBuiltinCommands()
+
+    //#then
+    expect(commands["research-loop"].agent).toBe("sisyphus")
+  })
+
+  test("should include research loop template content in command template", () => {
+    //#when
+    const commands = loadBuiltinCommands()
+
+    //#then
+    expect(commands["research-loop"].template).toContain(RESEARCH_LOOP_TEMPLATE)
+    expect(commands["research-loop"].template).toContain("$ARGUMENTS")
   })
 })
 
