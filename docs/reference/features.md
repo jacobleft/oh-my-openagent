@@ -2,7 +2,7 @@
 
 ## Agents
 
-Oh-My-OpenAgent provides 11 specialized AI agents. Each has distinct expertise, optimized models, and tool permissions.
+Oh-My-OpenAgent provides 12 specialized AI agents. Each has distinct expertise, optimized models, and tool permissions.
 
 ### Core Agents
 
@@ -13,6 +13,7 @@ Core-agent tab cycling is deterministic via injected runtime order field. The fi
 | **Sisyphus**          | `claude-opus-4-7`  | The default orchestrator. Plans, delegates, and executes complex tasks using specialized subagents with aggressive parallel execution. Todo-driven workflow with extended thinking (32k budget). Fallback: `opencode-go/kimi-k2.5` → `kimi-for-coding/k2p5` → `opencode\|moonshotai\|moonshotai-cn\|firmware\|ollama-cloud\|aihubmix/kimi-k2.5` → `openai\|github-copilot\|opencode/gpt-5.4 (medium)` → `zai-coding-plan\|opencode/glm-5` → `opencode/big-pickle`. |
 | **Hephaestus**        | `gpt-5.4`          | The Legitimate Craftsman. Autonomous deep worker inspired by AmpCode's deep mode. Goal-oriented execution with thorough research before action. Explores codebase patterns, completes tasks end-to-end without premature stopping. Named after the Greek god of forge and craftsmanship. Requires a GPT-capable provider. |
 | **Oracle**            | `gpt-5.4`          | Architecture decisions, code review, debugging. Read-only consultation with stellar logical reasoning and deep analysis. Inspired by AmpCode. Fallback: `google\|github-copilot\|opencode/gemini-3.1-pro (high)` → `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `opencode-go/glm-5`.                                                                                                                                 |
+| **Prover**            | `gpt-5.5`          | Read-only proving agent for formal and semi-formal claim validation. Classifies claims as proved, plausible-but-incomplete, refuted, underspecified, or empirical, then returns the smallest next move. Fallback: `anthropic\|github-copilot\|opencode/claude-opus-4-7 (max)` → `google\|github-copilot\|opencode/gemini-3.1-pro (high)` → `opencode-go/glm-5`. |
 | **Librarian**         | `gpt-5.4-mini-fast` | Multi-repo analysis, documentation lookup, OSS implementation examples. Deep codebase understanding with evidence-based answers. Fallback: `opencode-go/minimax-m2.7-highspeed` → `opencode-go/minimax-m2.7` → `anthropic\|opencode/claude-haiku-4-5` → `openai\|opencode/gpt-5.4-nano`. |
 | **Explore**           | `gpt-5.4-mini-fast` | Fast codebase exploration and contextual grep. Fallback: `opencode-go/minimax-m2.7-highspeed` → `opencode-go/minimax-m2.7` → `anthropic\|opencode/claude-haiku-4-5` → `openai\|opencode/gpt-5.4-nano`. |
 | **Multimodal-Looker** | `gpt-5.4`          | Visual content specialist. Analyzes PDFs, images, diagrams to extract information. Fallback: `opencode-go/kimi-k2.5` → `zai-coding-plan/glm-4.6v` → `openai\|github-copilot\|opencode/gpt-5-nano`.                                                                                                                                                                                                   |
@@ -46,6 +47,7 @@ Ask @explore for the policy on this feature
 | Agent             | Restrictions                                                                            |
 | ----------------- | --------------------------------------------------------------------------------------- |
 | oracle            | Read-only: cannot write, edit, or delegate (blocked: write, edit, task, call_omo_agent) |
+| prover            | Read-only: cannot write, edit, or delegate (blocked: write, edit, task, call_omo_agent) |
 | librarian         | Cannot write, edit, or delegate (blocked: write, edit, task, call_omo_agent)            |
 | explore           | Cannot write, edit, or delegate (blocked: write, edit, task, call_omo_agent)            |
 | multimodal-looker | Allowlist: `read` only                                                                  |
@@ -447,6 +449,7 @@ Commands are slash-triggered workflows that execute predefined templates.
 | `/init-deep`         | Initialize hierarchical AGENTS.md knowledge base                                           |
 | `/ralph-loop`        | Start self-referential development loop until completion                                   |
 | `/ulw-loop`          | Start ultrawork loop - continues with ultrawork mode                                       |
+| `/research-loop`     | Start a structured research workflow with ideation, grounding, pruning, proof, and execution |
 | `/cancel-ralph`      | Cancel active Ralph Loop                                                                   |
 | `/refactor`          | Intelligent refactoring with LSP, AST-grep, architecture analysis, and TDD verification    |
 | `/start-work`        | Start Sisyphus work session from Prometheus plan                                           |
@@ -501,6 +504,46 @@ project/
 **Purpose**: Same as ralph-loop but with ultrawork mode active
 
 Everything runs at maximum intensity - parallel agents, background tasks, aggressive exploration.
+
+### /research-loop
+
+**Purpose**: Run a disciplined research workflow instead of jumping straight to implementation.
+
+**Usage**:
+
+```
+/research-loop "Can this claim be proved, or does it need experiment?"
+/research-loop "Should we replace the current search strategy?" --branches=3 --depth=deep --proof-mode=strict
+```
+
+**Workflow**:
+
+- Generate candidate branches
+- Ground them with `librarian`
+- Prune weak branches with `oracle`
+- Send formal or semi-formal claims to `prover`
+- Send empirical claims to `hephaestus` or workers
+- Return a ranked branch table plus next actions
+
+**Shared Branch Contract**:
+
+```text
+branch_id
+question
+claim
+assumptions
+evidence
+reasoning
+proof_status
+experiment_status
+gaps
+risks
+confidence
+next_actions
+prune_or_keep
+```
+
+See the [Research Workflow Guide](../guide/research-workflow.md) for scholar-facing usage.
 
 ### /refactor
 

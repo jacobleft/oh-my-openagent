@@ -363,6 +363,24 @@ task(
 
 Both methods trigger the same Prometheus planning flow. The @plan command is simply a convenience shortcut.
 
+### Research Workflow and Scholar-in-the-Loop Usage
+
+When the task is **research** rather than immediate implementation, use `/research-loop` instead of treating the system like a generic coding assistant.
+
+The intended stage order is:
+
+1. Frame the question and exit criteria.
+2. Generate candidate branches.
+3. Ground branches with evidence.
+4. Prune weak branches.
+5. Send formal claims to `prover`.
+6. Send empirical claims to `hephaestus` or workers.
+7. Synthesize surviving branches and choose the next wave.
+
+This keeps the roles distinct: `explore` dreams, `librarian` grounds, `oracle` prunes, `prover` validates claims, and `hephaestus` tests what must be checked empirically.
+
+For the full scholar-facing workflow, see the [Research Workflow Guide](./research-workflow.md).
+
 ### /start-work Behavior and Session Continuity
 
 **What Happens When You Run /start-work:**
