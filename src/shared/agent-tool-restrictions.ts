@@ -25,6 +25,13 @@ const AGENT_RESTRICTIONS: Record<string, Record<string, boolean>> = {
     call_omo_agent: false,
   },
 
+  prover: {
+    write: false,
+    edit: false,
+    task: false,
+    call_omo_agent: false,
+  },
+
   metis: {
     write: false,
     edit: false,

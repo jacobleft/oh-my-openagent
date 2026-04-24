@@ -101,6 +101,17 @@ describe("getAgentDisplayName", () => {
     expect(result).toBe("oracle")
   })
 
+  it("returns display name for prover", () => {
+    // given config key "prover"
+    const configKey = "prover"
+
+    // when getAgentDisplayName called
+    const result = getAgentDisplayName(configKey)
+
+    // then returns "prover"
+    expect(result).toBe("prover")
+  })
+
   it("returns display name for librarian", () => {
     // given config key "librarian"
     const configKey = "librarian"
@@ -203,6 +214,7 @@ describe("getAgentListDisplayName", () => {
 
   it("keeps non-core agents unprefixed for list display", () => {
     expect(getAgentListDisplayName("oracle")).toBe("oracle")
+    expect(getAgentListDisplayName("prover")).toBe("prover")
   })
 })
 
@@ -251,6 +263,7 @@ describe("AGENT_DISPLAY_NAMES", () => {
       athena: "Athena - Council",
       "athena-junior": "Athena-Junior - Council",
       oracle: "oracle",
+      prover: "prover",
       librarian: "librarian",
       explore: "explore",
       "multimodal-looker": "multimodal-looker",
