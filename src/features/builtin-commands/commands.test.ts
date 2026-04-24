@@ -189,6 +189,15 @@ describe("loadBuiltinCommands - research-loop", () => {
     expect(commands["research-loop"].template).toContain(RESEARCH_LOOP_TEMPLATE)
     expect(commands["research-loop"].template).toContain("$ARGUMENTS")
   })
+
+  test("should define the shared branch contract and prover handoff", () => {
+    //#then
+    expect(RESEARCH_LOOP_TEMPLATE).toContain("branch_id")
+    expect(RESEARCH_LOOP_TEMPLATE).toContain("proof_status")
+    expect(RESEARCH_LOOP_TEMPLATE).toContain("experiment_status")
+    expect(RESEARCH_LOOP_TEMPLATE).toContain("Prover handoff contract")
+    expect(RESEARCH_LOOP_TEMPLATE).toContain("Do not ask prover to redesign the system")
+  })
 })
 
 describe("REMOVE_AI_SLOPS_TEMPLATE", () => {

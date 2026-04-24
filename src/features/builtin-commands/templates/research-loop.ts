@@ -16,12 +16,16 @@ Use this command when the goal is not just to code, but to investigate a questio
 ## Shared output contract
 
 Every branch should be tracked with these fields:
+- \`branch_id\`
 - \`question\`
 - \`claim\`
 - \`assumptions\`
 - \`evidence\`
 - \`reasoning\`
+- \`proof_status\`
+- \`experiment_status\`
 - \`gaps\`
+- \`risks\`
 - \`confidence\`
 - \`next_actions\`
 - \`prune_or_keep\`
@@ -34,10 +38,33 @@ Every branch should be tracked with these fields:
 4. Use **explore** for divergent ideation and **librarian** for grounding. Do these in parallel when possible.
 5. Do **not** let a branch flow directly into implementation before grounding and pruning.
 6. Use **oracle** to kill weak branches early. Mark each branch as keep, prune, or hold.
-7. Send only formal or semi-formal claims to **prover**. If a claim is empirical, say so and route it to experiment instead of pretending to prove it.
-8. Use **hephaestus** or focused workers for executable checks, prototypes, simulations, or data collection.
-9. Synthesize the current state into a ranked branch table with reasons.
-10. Recommend the next wave of work instead of pretending the research is finished if material uncertainty remains.
+7. Before invoking **prover**, normalize each surviving branch into a bounded handoff packet containing: \`question\`, \`claim\`, \`assumptions\`, \`evidence\`, \`reasoning\`, \`gaps\`, and \`confidence\`.
+8. Send only formal or semi-formal claims to **prover**. If a claim is empirical, mark \`proof_status: empirical\`, skip prover, and route it to experiment instead of pretending to prove it.
+9. Keep **oracle** and **prover** distinct: oracle decides whether a branch deserves more attention, prover decides whether a claim is actually supported.
+10. Use **hephaestus** or focused workers for executable checks, prototypes, simulations, or data collection.
+11. Synthesize the current state into a ranked branch table with reasons.
+12. Recommend the next wave of work instead of pretending the research is finished if material uncertainty remains.
+
+## Prover handoff contract
+
+When you call **prover**, pass only the smallest packet needed to validate the claim:
+
+- \`question\`
+- \`claim\`
+- \`assumptions\`
+- \`evidence\`
+- \`reasoning\`
+- \`gaps\`
+- \`confidence\`
+
+The prover should return a bounded validation result that updates the branch with:
+
+- \`proof_status\`: \`proved | plausible-but-incomplete | refuted | underspecified | empirical\`
+- \`reasoning\`
+- \`gaps\`
+- \`next_actions\`
+
+Do not ask prover to redesign the system, search for sources, or choose the winning branch.
 
 ## Hard rules
 
@@ -46,6 +73,7 @@ Every branch should be tracked with these fields:
 - Prefer counterexamples and contradictions over vague objections.
 - Cite concrete evidence when available.
 - Keep the loop disciplined: divergence, grounding, pruning, proof, execution, synthesis.
+- Preserve the branch contract as you move between roles instead of rewriting outputs into freeform prose.
 - If the user asked to build, turn the best surviving branch into an implementation plan.
 
 ## Suggested output shape
