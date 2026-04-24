@@ -1,5 +1,6 @@
 import { describe, test, expect } from "bun:test"
 import { createOracleAgent } from "./oracle"
+import { createProverAgent } from "./prover"
 import { createLibrarianAgent } from "./librarian"
 import { createExploreAgent } from "./explore"
 import { createMomusAgent } from "./momus"
@@ -29,6 +30,33 @@ describe("read-only agent tool restrictions", () => {
     test("denies task but allows call_omo_agent for research", () => {
       // given
       const agent = createOracleAgent(TEST_MODEL)
+
+      // when
+      const permission = agent.permission as Record<string, string>
+
+      // then
+      expect(permission["task"]).toBe("deny")
+      expect(permission["call_omo_agent"]).toBeUndefined()
+    })
+  })
+
+  describe("Prover", () => {
+    test("denies all file-writing tools", () => {
+      // given
+      const agent = createProverAgent(TEST_MODEL)
+
+      // when
+      const permission = agent.permission as Record<string, string>
+
+      // then
+      for (const tool of FILE_WRITE_TOOLS) {
+        expect(permission[tool]).toBe("deny")
+      }
+    })
+
+    test("denies task but allows call_omo_agent in direct config", () => {
+      // given
+      const agent = createProverAgent(TEST_MODEL)
 
       // when
       const permission = agent.permission as Record<string, string>
