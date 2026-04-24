@@ -125,6 +125,7 @@ export type BuiltinAgentName =
   | "sisyphus"
   | "hephaestus"
   | "oracle"
+  | "prover"
   | "librarian"
   | "explore"
   | "multimodal-looker"
