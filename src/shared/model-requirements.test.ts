@@ -95,6 +95,34 @@ describe("AGENT_MODEL_REQUIREMENTS", () => {
     expect(fifth.model).toBe("gpt-5.4-nano")
   })
 
+  test("prover has valid fallbackChain with gpt-5.5 as primary", () => {
+    // given - prover agent requirement
+    const prover = AGENT_MODEL_REQUIREMENTS["prover"]
+
+    // when - accessing prover requirement
+    // then - fallbackChain exists with gpt-5.5 as first entry
+    expect(prover).toBeDefined()
+    expect(prover.fallbackChain).toBeArray()
+    expect(prover.fallbackChain).toHaveLength(4)
+
+    const primary = prover.fallbackChain[0]
+    expect(primary.providers).toEqual(["openai", "github-copilot", "opencode", "vercel"])
+    expect(primary.model).toBe("gpt-5.5")
+    expect(primary.variant).toBe("high")
+
+    const secondary = prover.fallbackChain[1]
+    expect(secondary.providers).toContain("anthropic")
+    expect(secondary.model).toBe("claude-opus-4-7")
+
+    const tertiary = prover.fallbackChain[2]
+    expect(tertiary.providers).toContain("google")
+    expect(tertiary.model).toBe("gemini-3.1-pro")
+
+    const last = prover.fallbackChain[3]
+    expect(last.providers).toEqual(["opencode-go", "vercel"])
+    expect(last.model).toBe("glm-5")
+  })
+
   test("explore has valid fallbackChain with openai/gpt-5.4-mini-fast as primary", () => {
     // given - explore agent requirement
     const explore = AGENT_MODEL_REQUIREMENTS["explore"]
@@ -269,12 +297,13 @@ describe("AGENT_MODEL_REQUIREMENTS", () => {
     expect(hephaestus.requiresModel).toBeUndefined()
   })
 
-  test("all 11 builtin agents have valid fallbackChain arrays", () => {
-    // #given - list of 11 agent names
+  test("all 12 builtin agents have valid fallbackChain arrays", () => {
+    // #given - list of 12 agent names
     const expectedAgents = [
       "sisyphus",
       "hephaestus",
       "oracle",
+      "prover",
       "librarian",
       "explore",
       "multimodal-looker",
@@ -289,7 +318,7 @@ describe("AGENT_MODEL_REQUIREMENTS", () => {
     const definedAgents = Object.keys(AGENT_MODEL_REQUIREMENTS)
 
     // #then - all agents present with valid fallbackChain
-    expect(definedAgents).toHaveLength(11)
+    expect(definedAgents).toHaveLength(12)
     for (const agent of expectedAgents) {
       const requirement = AGENT_MODEL_REQUIREMENTS[agent]
       expect(requirement).toBeDefined()
